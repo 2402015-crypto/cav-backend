@@ -83,7 +83,7 @@ Configura las variables de [backend-cav/.env.example](backend-cav/.env.example) 
 | `FLYWAY_ENABLED` | Habilita migraciones Flyway |
 | `CORS_ALLOWED_ORIGINS` | Origen permitido del frontend |
 | `JWT_SECRET` | Secreto largo y aleatorio para firmar tokens |
-| `JWT_EXPIRATION_MINUTES` | Duracion del JWT |
+| `JWT_EXPIRATION_MINUTES` | Duracion del JWT en minutos (480 por defecto, 8 horas) |
 | `OCR_BASE_URL` | URL del servicio OCR |
 | `OCR_CONNECT_TIMEOUT_MS` / `OCR_READ_TIMEOUT_MS` | Tiempos de espera OCR |
 

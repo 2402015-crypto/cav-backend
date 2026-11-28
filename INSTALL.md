@@ -49,11 +49,13 @@ DB_PASSWORD=
 FLYWAY_ENABLED=false
 CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://172.18.130.80:5173,http://172.*:5173,http://192.168.1.24:5173,http://192.168.*:5173
 JWT_SECRET=replace-with-a-long-random-secret
-JWT_EXPIRATION_MINUTES=30
+JWT_EXPIRATION_MINUTES=480
 OCR_BASE_URL=http://localhost:5000
 OCR_CONNECT_TIMEOUT_MS=2000
 OCR_READ_TIMEOUT_MS=10000
 ```
+
+El JWT dura 8 horas desde el inicio de sesión. El frontend conserva la sesión al cerrar y volver a abrir la página; para aplicar este tiempo en un entorno existente, configura `JWT_EXPIRATION_MINUTES=480`, reinicia el backend e inicia sesión una vez para obtener un token nuevo.
 
 En ambientes compartidos usa un `JWT_SECRET` aleatorio de alta entropia. Para una base nueva, revisa las migraciones de `src/main/resources/db/migration` antes de activar Flyway.
 
