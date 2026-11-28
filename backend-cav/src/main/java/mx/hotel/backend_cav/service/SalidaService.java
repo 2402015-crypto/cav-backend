@@ -110,7 +110,9 @@ public class SalidaService {
         if (registro.getFechaSalida() != null) {
             throw new ConflictException("La salida de este vehículo ya fue registrada");
         }
-        registro.setFechaSalida(request != null && request.fechaSalida() != null ? request.fechaSalida() : timeService.now());
+        LocalDateTime fechaSalida = request != null && request.fechaSalida() != null
+                ? timeService.toLocalDateTime(request.fechaSalida()) : timeService.now();
+        registro.setFechaSalida(fechaSalida);
         registro.setObservaciones(request == null || request.observaciones() == null
                 ? registro.getObservaciones() : request.observaciones().trim());
         RegistroAcceso registroGuardado = registroRepository.save(registro);

@@ -1,5 +1,6 @@
 package mx.hotel.backend_cav.service;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -18,6 +19,10 @@ public class ApplicationTimeService {
 
     public LocalDateTime now() {
         return LocalDateTime.now(zoneId);
+    }
+
+    public LocalDateTime toLocalDateTime(Instant instant) {
+        return LocalDateTime.ofInstant(instant, zoneId);
     }
 
     public LocalDate today() {
