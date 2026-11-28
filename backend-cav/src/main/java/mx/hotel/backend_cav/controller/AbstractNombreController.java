@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.validation.Valid;
 import mx.hotel.backend_cav.dto.ApiResponse;
@@ -48,22 +50,25 @@ public abstract class AbstractNombreController {
 
     /** Crea un registro del catálogo. */
     @PostMapping
-    public ResponseEntity<ApiResponse<NombreResponse>> crear(@Valid @RequestBody NombreRequest request) {
+    public ResponseEntity<ApiResponse<NombreResponse>> crear(@Valid @RequestBody NombreRequest request,
+            @AuthenticationPrincipal UserDetails userDetails) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok(recurso + " creada", service.crear(request)));
+                .body(ApiResponse.ok(recurso + " creada", service.crear(request, userDetails)));
     }
 
     /** Actualiza un registro del catálogo. */
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<NombreResponse>> actualizar(
-            @PathVariable Integer id, @Valid @RequestBody NombreRequest request) {
-        return ResponseEntity.ok(ApiResponse.ok(recurso + " actualizada", service.actualizar(id, request)));
+            @PathVariable Integer id, @Valid @RequestBody NombreRequest request,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        return ResponseEntity.ok(ApiResponse.ok(recurso + " actualizada", service.actualizar(id, request, userDetails)));
     }
 
     /** Elimina un registro del catálogo. */
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> eliminar(@PathVariable Integer id) {
-        service.eliminar(id);
+    public ResponseEntity<ApiResponse<Void>> eliminar(@PathVariable Integer id,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        service.eliminar(id, userDetails);
         return ResponseEntity.ok(ApiResponse.ok(recurso + " eliminada", null));
     }
 }

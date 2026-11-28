@@ -3,6 +3,7 @@ package mx.hotel.backend_cav.service;
 import java.util.List;
 import java.util.function.Supplier;
 
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.transaction.annotation.Transactional;
 
 import mx.hotel.backend_cav.dto.NombreRequest;
@@ -54,6 +55,11 @@ public abstract class AbstractNombreService<T extends Nombrable> {
     }
 
     @Transactional
+    public NombreResponse crear(NombreRequest request, UserDetails userDetails) {
+        return crear(request);
+    }
+
+    @Transactional
     public NombreResponse actualizar(Integer id, NombreRequest request) {
         T entidad = buscar(id);
         String nombre = normalizar(request);
@@ -63,8 +69,18 @@ public abstract class AbstractNombreService<T extends Nombrable> {
     }
 
     @Transactional
+    public NombreResponse actualizar(Integer id, NombreRequest request, UserDetails userDetails) {
+        return actualizar(id, request);
+    }
+
+    @Transactional
     public void eliminar(Integer id) {
         repository.delete(buscar(id));
+    }
+
+    @Transactional
+    public void eliminar(Integer id, UserDetails userDetails) {
+        eliminar(id);
     }
 
     private T buscar(Integer id) {

@@ -111,8 +111,9 @@ public class EntradaManualService {
         boolean taxi = "taxis".equalsIgnoreCase(request.tipoRegistro());
         MarcaVehiculo marca = obtenerMarca(request.marca(), !proveedor && !transportadoraRegistro && !taxi);
         ColorVehiculo color = obtenerColor(request.color(), !proveedor && !transportadoraRegistro && !taxi);
-        Empresa empresa = proveedor ? obtenerEmpresa(request.empresa()) : null;
-        Transportadora transportadora = transportadoraRegistro ? obtenerTransportadora(request.transportadora()) : null;
+        Empresa empresa = proveedor ? obtenerEmpresa(request.empresa(), userDetails) : null;
+        Transportadora transportadora = transportadoraRegistro
+                ? obtenerTransportadora(request.transportadora(), userDetails) : null;
         Vehiculo vehiculo = vehiculoRepository.findByPlacaIgnoreCase(placa).orElseGet(Vehiculo::new);
         vehiculo.setPlaca(placa);
         vehiculo.setMarca(marca);
@@ -245,21 +246,27 @@ public class EntradaManualService {
         });
     }
 
-    private Empresa obtenerEmpresa(String nombre) {
+    private Empresa obtenerEmpresa(String nombre, UserDetails userDetails) {
         String valor = capitalizarPrimeraLetra(normalizar(nombre, "La empresa es obligatoria"));
         return empresaRepository.findByNombreIgnoreCase(valor).orElseGet(() -> {
             Empresa nueva = new Empresa();
             nueva.setNombre(valor);
-            return empresaRepository.save(nueva);
+            Empresa guardada = empresaRepository.save(nueva);
+            auditoriaService.registrar(userDetails, "GESTION_CATALOGOS",
+                    "Agregó proveedor \"" + guardada.getNombre() + "\"", null, null);
+            return guardada;
         });
     }
 
-    private Transportadora obtenerTransportadora(String nombre) {
+    private Transportadora obtenerTransportadora(String nombre, UserDetails userDetails) {
         String valor = capitalizarPrimeraLetra(normalizar(nombre, "La transportadora es obligatoria"));
         return transportadoraRepository.findByNombreIgnoreCase(valor).orElseGet(() -> {
             Transportadora nueva = new Transportadora();
             nueva.setNombre(valor);
-            return transportadoraRepository.save(nueva);
+            Transportadora guardada = transportadoraRepository.save(nueva);
+            auditoriaService.registrar(userDetails, "GESTION_CATALOGOS",
+                    "Agregó transportadora \"" + guardada.getNombre() + "\"", null, null);
+            return guardada;
         });
     }
 
