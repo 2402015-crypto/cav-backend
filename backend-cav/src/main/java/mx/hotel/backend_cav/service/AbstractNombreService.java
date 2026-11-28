@@ -101,7 +101,8 @@ public abstract class AbstractNombreService<T extends Nombrable> {
         if (request == null || request.nombre() == null || request.nombre().isBlank()) {
             throw new BadRequestException("El nombre es obligatorio");
         }
-        return request.nombre().trim();
+        String nombre = request.nombre().trim();
+        return Character.toUpperCase(nombre.charAt(0)) + nombre.substring(1);
     }
 
     private String normalizarConsulta(String consulta) {

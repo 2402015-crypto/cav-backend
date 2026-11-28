@@ -156,18 +156,18 @@ class CatalogosAuditoriaTest {
         Empresa existente = new Empresa();
         existente.setNombre("Acme");
         when(repository.findById(7)).thenReturn(Optional.of(existente));
-        when(repository.existsByNombreIgnoreCaseAndIdNot("Acme Norte", 7)).thenReturn(false);
+        when(repository.existsByNombreIgnoreCaseAndIdNot("Acme norte", 7)).thenReturn(false);
 
-        service.crear(new NombreRequest("Acme"), userDetails);
-        service.actualizar(7, new NombreRequest("Acme Norte"), userDetails);
+        service.crear(new NombreRequest("acme"), userDetails);
+        service.actualizar(7, new NombreRequest("acme norte"), userDetails);
         service.eliminar(7, userDetails);
 
         verify(auditoriaService).registrar(userDetails, "GESTION_CATALOGOS",
                 "Agregó proveedor \"Acme\"", null, null);
         verify(auditoriaService).registrar(userDetails, "GESTION_CATALOGOS",
-                "Modificó proveedor \"Acme Norte\"", null, null);
+                "Modificó proveedor \"Acme norte\"", null, null);
         verify(auditoriaService).registrar(userDetails, "GESTION_CATALOGOS",
-                "Eliminó proveedor \"Acme Norte\"", null, null);
+                "Eliminó proveedor \"Acme norte\"", null, null);
     }
 
     @Test
@@ -183,17 +183,17 @@ class CatalogosAuditoriaTest {
         Transportadora existente = new Transportadora();
         existente.setNombre("Van X");
         when(repository.findById(7)).thenReturn(Optional.of(existente));
-        when(repository.existsByNombreIgnoreCaseAndIdNot("Van X Norte", 7)).thenReturn(false);
+        when(repository.existsByNombreIgnoreCaseAndIdNot("Van x Norte", 7)).thenReturn(false);
 
-        service.crear(new NombreRequest("Van X"), userDetails);
-        service.actualizar(7, new NombreRequest("Van X Norte"), userDetails);
+        service.crear(new NombreRequest("van x"), userDetails);
+        service.actualizar(7, new NombreRequest("van x Norte"), userDetails);
         service.eliminar(7, userDetails);
 
         verify(auditoriaService).registrar(userDetails, "GESTION_CATALOGOS",
-                "Agregó transportadora \"Van X\"", null, null);
+                "Agregó transportadora \"Van x\"", null, null);
         verify(auditoriaService).registrar(userDetails, "GESTION_CATALOGOS",
-                "Modificó transportadora \"Van X Norte\"", null, null);
+                "Modificó transportadora \"Van x Norte\"", null, null);
         verify(auditoriaService).registrar(userDetails, "GESTION_CATALOGOS",
-                "Eliminó transportadora \"Van X Norte\"", null, null);
+                "Eliminó transportadora \"Van x Norte\"", null, null);
     }
 }
