@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import mx.hotel.backend_cav.entity.EstadoUsuario;
 import mx.hotel.backend_cav.entity.Rol;
 import mx.hotel.backend_cav.entity.Usuario;
+import mx.hotel.backend_cav.repository.AuditoriaRepository;
 import mx.hotel.backend_cav.repository.RolRepository;
 import mx.hotel.backend_cav.repository.UsuarioRepository;
 
@@ -39,10 +40,14 @@ class AuthControllerIntegrationTest {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
+    private AuditoriaRepository auditoriaRepository;
+
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     @BeforeEach
     void prepararDatos() {
+        auditoriaRepository.deleteAll();
         usuarioRepository.deleteAll();
         rolRepository.deleteAll();
 

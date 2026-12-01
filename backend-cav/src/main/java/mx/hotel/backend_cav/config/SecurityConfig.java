@@ -33,7 +33,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/actuator/health", "/actuator/info").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/status").permitAll()
+                        .requestMatchers("/", "/index.html", "/login", "/unauthorized",
+                                "/operativo", "/operativo/**", "/admin", "/admin/**",
+                                "/assets/**", "/favicon.ico", "/manifest.webmanifest",
+                                "/registerSW.js", "/sw.js", "/workbox-*.js").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/status").permitAll()
                         .requestMatchers("/api/auth/login").permitAll()
                         .requestMatchers("/api/entradas/**").hasAnyRole("ADMIN", "OPERATIVO")
                         .requestMatchers("/api/ocr/metricas/**").hasRole("ADMIN")

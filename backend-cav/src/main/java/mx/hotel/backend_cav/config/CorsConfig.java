@@ -17,20 +17,13 @@ public class CorsConfig {
     CorsConfigurationSource corsConfigurationSource(
             @Value("${app.cors.allowed-origins}") String allowedOrigins) {
         CorsConfiguration configuration = new CorsConfiguration();
-            String origins = allowedOrigins == null ? "" : allowedOrigins;
-            List<String> configuredOrigins = Arrays.stream(origins.split(","))
+        String origins = allowedOrigins == null ? "" : allowedOrigins;
+        List<String> configuredOrigins = Arrays.stream(origins.split(","))
                 .map(origin -> origin == null ? "" : origin.trim())
                 .filter(origin -> !origin.isBlank())
                 .toList();
 
-        configuration.setAllowedOriginPatterns(
-                configuredOrigins.isEmpty()
-                        ? List.of("*")
-                        : java.util.stream.Stream.concat(
-                                configuredOrigins.stream(),
-                                java.util.stream.Stream.of("*"))
-                                .distinct()
-                                .toList());
+        configuration.setAllowedOriginPatterns(configuredOrigins);
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "Origin"));
         configuration.setExposedHeaders(Arrays.asList("Location"));

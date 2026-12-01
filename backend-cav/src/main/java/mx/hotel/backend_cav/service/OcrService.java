@@ -30,12 +30,14 @@ public class OcrService {
     private final HttpClient httpClient;
     private final ObjectMapper objectMapper;
     private final String baseUrl;
+    private final long readTimeoutMs;
     private final OcrHistorialService historialService;
     private final ApplicationTimeService timeService;
 
     public OcrService(
             @Value("${app.ocr.base-url:http://localhost:5000}") String baseUrl,
             @Value("${app.ocr.connect-timeout-ms:2000}") long connectTimeoutMs,
+            @Value("${app.ocr.read-timeout-ms:30000}") long readTimeoutMs,
             OcrHistorialService historialService,
             ApplicationTimeService timeService) {
         this.httpClient = HttpClient.newBuilder()
@@ -44,6 +46,7 @@ public class OcrService {
                 .build();
         this.objectMapper = new ObjectMapper();
         this.baseUrl = baseUrl;
+        this.readTimeoutMs = readTimeoutMs;
         this.historialService = historialService;
         this.timeService = timeService;
     }
@@ -89,7 +92,7 @@ public class OcrService {
                 : image.getContentType();
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(baseUrl + "/v1/ocr/recognize"))
-                .timeout(Duration.ofSeconds(30))
+                .timeout(Duration.ofMillis(readTimeoutMs))
                 .header("Content-Type", contentType)
                 .header("Accept", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofByteArray(image.getBytes()))

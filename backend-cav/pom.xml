@@ -28,6 +28,7 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
+		<frontend.dist.dir>${project.basedir}/../../cav-frontend/dist</frontend.dist.dir>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -114,6 +115,16 @@
 	</dependencies>
 
 	<build>
+		<finalName>cav</finalName>
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<resource>
+				<directory>${frontend.dist.dir}</directory>
+				<targetPath>static</targetPath>
+			</resource>
+		</resources>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

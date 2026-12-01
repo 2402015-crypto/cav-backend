@@ -39,6 +39,7 @@ class OcrServiceTest {
             OcrService service = new OcrService(
                     "http://127.0.0.1:" + server.getAddress().getPort(),
                     1000,
+                    30000,
                     historialService,
                     new ApplicationTimeService("UTC"));
             MockMultipartFile image = new MockMultipartFile(

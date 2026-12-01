@@ -44,30 +44,34 @@ cav-backend/
 - Java Development Kit (JDK) 21.
 - Maven 3.9 o el Maven Wrapper incluido (`mvnw.cmd`).
 - MySQL 8.
-- Python 3.10 o superior para el servicio OCR.
+- Python 3.11 o superior para las versiones fijadas del servicio OCR.
 - Git.
 
 ## Instalacion y ejecucion
 
 Consulta [INSTALL.md](INSTALL.md) para la instalacion completa.
+Para el despliegue integrado en Windows Server, consulta las guias de produccion en
+`../cav-frontend/INSTALACION_CAV.md` y `../cav-frontend/DESPLIEGUE_CAV.md`.
 
 ```powershell
 Set-Location .\backend-cav
 Copy-Item .env.example .env
 .\mvnw.cmd clean verify
-.\mvnw.cmd spring-boot:run
+.\mvnw.cmd -Dspring-boot.run.profiles=dev spring-boot:run
 ```
 
-La API se expone por defecto en `http://localhost:8080`. Swagger esta disponible en `/swagger-ui.html` y el health check en `/actuator/health`.
+En desarrollo, con el perfil `dev`, la API se expone en `http://localhost:8080`; Swagger
+esta disponible en `/swagger-ui.html` y el health check en `/actuator/health`. Produccion
+usa el puerto HTTPS `8443` por defecto.
 
 Para instalar y ejecutar OCR:
 
 ```powershell
 Set-Location ..\ocr-service
-python -m venv .venv
+py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements_python.txt
 python detector.py
 ```
 
