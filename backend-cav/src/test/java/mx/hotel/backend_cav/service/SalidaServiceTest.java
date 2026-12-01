@@ -31,18 +31,20 @@ class SalidaServiceTest {
         RegistroAcceso registro = new RegistroAcceso();
         registro.setFechaEntrada(LocalDateTime.of(2026, 11, 28, 12, 0));
         registro.setPlacaRegistrada("ABC123");
+        registro.setObservaciones("Autorizado por recepción");
         when(registroRepository.findById(1)).thenReturn(Optional.of(registro));
         when(registroRepository.save(any(RegistroAcceso.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         SalidaService service = new SalidaService(registroRepository,
                 new ApplicationTimeService("America/Cancun"), datosRepository, ocrRepository, auditoriaService);
-        SalidaRequest request = new SalidaRequest(null, Instant.parse("2026-11-28T18:15:00Z"), null);
+        SalidaRequest request = new SalidaRequest("", Instant.parse("2026-11-28T18:15:00Z"), null);
 
         service.registrar(1, request, mock(UserDetails.class));
 
         ArgumentCaptor<RegistroAcceso> registroCaptor = ArgumentCaptor.forClass(RegistroAcceso.class);
         verify(registroRepository).save(registroCaptor.capture());
         assertEquals(LocalDateTime.of(2026, 11, 28, 13, 15), registroCaptor.getValue().getFechaSalida());
+        assertEquals("Autorizado por recepción", registroCaptor.getValue().getObservaciones());
     }
 }

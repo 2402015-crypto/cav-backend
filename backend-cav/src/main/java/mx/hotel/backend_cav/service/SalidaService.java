@@ -113,8 +113,9 @@ public class SalidaService {
         LocalDateTime fechaSalida = request != null && request.fechaSalida() != null
                 ? timeService.toLocalDateTime(request.fechaSalida()) : timeService.now();
         registro.setFechaSalida(fechaSalida);
-        registro.setObservaciones(request == null || request.observaciones() == null
-                ? registro.getObservaciones() : request.observaciones().trim());
+        if (request != null && request.observaciones() != null && !request.observaciones().isBlank()) {
+            registro.setObservaciones(request.observaciones().trim());
+        }
         RegistroAcceso registroGuardado = registroRepository.save(registro);
         auditoriaService.registrar(userDetails, "REGISTRO_SALIDA",
                 "Registró salida " + registroGuardado.getPlacaRegistrada(),
