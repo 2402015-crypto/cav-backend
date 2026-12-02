@@ -22,8 +22,12 @@ public class CorsConfig {
                 .map(origin -> origin == null ? "" : origin.trim())
                 .filter(origin -> !origin.isBlank())
                 .toList();
+        if (configuredOrigins.stream().anyMatch(origin -> origin.contains("*"))) {
+            throw new IllegalArgumentException(
+                    "CORS_ALLOWED_ORIGINS solo acepta origenes exactos; no se permiten comodines");
+        }
 
-        configuration.setAllowedOriginPatterns(configuredOrigins);
+        configuration.setAllowedOrigins(configuredOrigins);
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "Origin"));
         configuration.setExposedHeaders(Arrays.asList("Location"));

@@ -57,7 +57,7 @@ for archivo in os.listdir("imagenes"):
 
     if not resultados:
 
-        print("❌ No detectada")
+        print("NO DETECTADA")
 
         reporte.append(
             f"{archivo} -> NO DETECTADA"
@@ -88,9 +88,7 @@ for archivo in os.listdir("imagenes"):
 
     region = mejor.ocr.region
 
-    print(
-        f"✅ {placa}"
-    )
+    print(f"DETECTADA: {placa}")
 
     # =====================================
     # ROI

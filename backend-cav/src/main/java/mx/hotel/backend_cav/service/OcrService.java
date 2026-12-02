@@ -99,7 +99,7 @@ public class OcrService {
                 .build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            LOGGER.error("El servicio OCR respondió con HTTP {}: {}", response.statusCode(), response.body());
+            LOGGER.error("El servicio OCR respondió con HTTP {}", response.statusCode());
             throw new BadRequestException("El servicio OCR rechazó la imagen");
         }
 

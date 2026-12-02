@@ -2,6 +2,7 @@ package mx.hotel.backend_cav.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 
@@ -15,7 +16,7 @@ class CorsConfigTest {
     void allowsOnlyConfiguredOrigins() {
         CorsConfiguration configuration = configurationFor("http://localhost:5173");
 
-        assertEquals(List.of("http://localhost:5173"), configuration.getAllowedOriginPatterns());
+        assertEquals(List.of("http://localhost:5173"), configuration.getAllowedOrigins());
         assertNull(configuration.checkOrigin("https://untrusted.example"));
     }
 
@@ -23,8 +24,13 @@ class CorsConfigTest {
     void deniesCrossOriginRequestsWhenNoOriginsAreConfigured() {
         CorsConfiguration configuration = configurationFor("");
 
-        assertEquals(List.of(), configuration.getAllowedOriginPatterns());
+        assertEquals(List.of(), configuration.getAllowedOrigins());
         assertNull(configuration.checkOrigin("https://untrusted.example"));
+    }
+
+    @Test
+    void rejectsWildcardOrigins() {
+        assertThrows(IllegalArgumentException.class, () -> configurationFor("https://*.example.com"));
     }
 
     private CorsConfiguration configurationFor(String origins) {

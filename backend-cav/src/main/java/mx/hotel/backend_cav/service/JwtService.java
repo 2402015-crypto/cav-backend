@@ -21,9 +21,14 @@ import mx.hotel.backend_cav.entity.Usuario;
 public class JwtService {
 
     private final JwtProperties properties;
+    private final SecretKey signingKey;
 
     public JwtService(JwtProperties properties) {
         this.properties = properties;
+        if (properties.expirationMinutes() <= 0) {
+            throw new IllegalStateException("JWT_EXPIRATION_MINUTES debe ser mayor que cero");
+        }
+        this.signingKey = createSigningKey(properties.secret());
     }
 
     public String generateToken(Usuario usuario) {
@@ -60,21 +65,27 @@ public class JwtService {
     }
 
     private SecretKey signingKey() {
-        String secret = properties.secret();
+        return signingKey;
+    }
+
+    private SecretKey createSigningKey(String secret) {
         if (secret == null || secret.isBlank()) {
             throw new IllegalStateException("JWT_SECRET debe estar configurado");
         }
 
-        // Se acepta Base64 cuando el secreto tiene ese formato; de lo contrario se deriva una clave SHA-256.
+        // Se acepta Base64 cuando contiene al menos 32 bytes; las claves textuales conservan la derivacion anterior.
         try {
             byte[] decoded = Decoders.BASE64.decode(secret);
-            if (decoded.length < 32) {
-                return Keys.hmacShaKeyFor(sha256(secret));
+            if (decoded.length >= 32) {
+                return Keys.hmacShaKeyFor(decoded);
             }
-            return Keys.hmacShaKeyFor(decoded);
         } catch (RuntimeException exception) {
-            return Keys.hmacShaKeyFor(sha256(secret));
+            // A non-Base64 secret is interpreted as UTF-8 below.
         }
+        if (secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException("JWT_SECRET debe contener al menos 32 bytes");
+        }
+        return Keys.hmacShaKeyFor(sha256(secret));
     }
 
     private byte[] sha256(String secret) {
