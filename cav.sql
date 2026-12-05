@@ -263,8 +263,8 @@ ON DUPLICATE KEY UPDATE
   `descripcion`=VALUES(`descripcion`);
 
 INSERT INTO `estatus_visita` (`id_estatus`,`nombre`) VALUES
-  (1,'ACTIVO'),
-  (2,'FINALIZADO')
+  (1,'Dentro'),
+  (2,'Fuera')
 ON DUPLICATE KEY UPDATE `nombre`=VALUES(`nombre`);
 
 INSERT INTO `tipos_visitante` (`id_tipo_visitante`,`nombre`,`descripcion`) VALUES
@@ -283,7 +283,6 @@ INSERT INTO `colores_vehiculo` (`nombre`) VALUES ('N/A')
 ON DUPLICATE KEY UPDATE `nombre`=`nombre`;
 
 -- Contraseña inicial temporal: Password123!
--- Cambiarla al ingresar por primera vez desde Administracion.
 INSERT INTO `usuarios`
   (`id_usuario`,`nombre_completo`,`usuario`,`contrasena`,`estado`,`activo`,`id_rol`)
 VALUES
