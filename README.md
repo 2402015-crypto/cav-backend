@@ -43,7 +43,7 @@ El certificado debe ser confiable para los dispositivos cliente y contener el DN
 
 ## Configuración MySQL
 
-La aplicación utiliza `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`. La plantilla productiva configura MySQL local en `127.0.0.1:3306`, base `cav`, y usuario de aplicación `cav_app`. No usar `root` como cuenta JDBC de producción.
+La aplicación utiliza `DB_URL`, `DB_USERNAME` y `DB_PASSWORD`. La plantilla productiva configura MySQL local en `127.0.0.1:3307`, base `cav`, y usuario de aplicación `cav_app`. No usar `root` como cuenta JDBC de producción.
 
 El instalador espera que el esquema exista antes de arrancar; `spring.jpa.hibernate.ddl-auto=validate` valida la estructura y no la crea. `cav.sql` es el script de inicialización del esquema. La plantilla `deploy/windows/cav-app-user.sql.example` concede `SELECT`, `INSERT`, `UPDATE` y `DELETE` únicamente sobre `cav.*`.
 
@@ -63,7 +63,7 @@ Spring Boot no importa archivos `.env` por sí mismo. En el workspace actual, el
 | `SERVER_SSL_KEY_STORE_PASSWORD` | Producción | Contraseña privada del keystore. |
 | `SERVER_SSL_KEY_STORE_TYPE` | Producción | `PKCS12`. |
 | `SERVER_SSL_KEY_ALIAS` | Producción | `cav`. |
-| `DB_URL` | Runtime | URL JDBC de MySQL; producción exige `jdbc:mysql://127.0.0.1:3306/cav`. |
+| `DB_URL` | Runtime | URL JDBC de MySQL; producción exige `jdbc:mysql://127.0.0.1:3307/cav`. |
 | `DB_USERNAME` | Runtime | Usuario JDBC; producción exige cuenta distinta de `root`. |
 | `DB_PASSWORD` | Runtime | Contraseña JDBC; no incluir en el repositorio. |
 | `FLYWAY_ENABLED` | Runtime | `false` por defecto; producción fuerza `false`. |
@@ -136,7 +136,7 @@ Los scripts versionados de servicios están en `cav-frontend/deploy/windows`, en
 | `CavOcrService` | Python del entorno `.venv`, Uvicorn con un worker | `127.0.0.1:5000` | No tiene dependencia de WinSW declarada. |
 | `CavBackendService` | Java 21 con `cav.jar` y perfil `prod` | HTTPS `8443` por defecto | Depende del servicio MySQL local detectado por el instalador. |
 
-`install-cav-services.ps1` requiere PowerShell elevado, valida JAR/frontend, Java, keystore, cuenta MySQL y secreto JWT; crea el entorno OCR si falta, instala dependencias fijadas y descarga WinSW 2.14.2 verificando SHA-256. Los servicios quedan en inicio automático y WinSW reinicia ante fallo con una espera de 10 segundos. El instalador crea una regla para TCP/8443 limitada a perfiles Domain/Private y la subred local; no abre 3306 ni 5000.
+`install-cav-services.ps1` requiere PowerShell elevado, valida JAR/frontend, Java, keystore, cuenta MySQL y secreto JWT; crea el entorno OCR si falta, instala dependencias fijadas y descarga WinSW 2.14.2 verificando SHA-256. Los servicios quedan en inicio automático y WinSW reinicia ante fallo con una espera de 10 segundos. El instalador crea una regla para TCP/8443 limitada a perfiles Domain/Private y la subred local; no abre 3307 ni 5000.
 
 Comandos de operación desde el directorio de despliegue:
 
