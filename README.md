@@ -131,6 +131,8 @@ En producción, el perfil `prod` escucha por HTTPS en `8443`. Swagger/OpenAPI es
 
 Los scripts versionados de servicios están en `cav-frontend/deploy/windows`, en el repositorio frontend. El instalador espera que `C:\Servicios\CAV` contenga el JAR, `.env.production`, keystore y `ocr-service/app.py` más `requirements_python.txt`.
 
+El procedimiento completo para compilar en la máquina de desarrollo, preparar el paquete de transferencia e instalar o actualizar en el servidor está en [Cambios y despliegue en Windows Server](https://github.com/2402015-crypto/cav-frontend/blob/main/docs/server-deployment.md).
+
 | Servicio | Ejecutable | Puerto | Dependencia |
 |---|---|---:|---|
 | `CavOcrService` | Python del entorno `.venv`, Uvicorn con un worker | `127.0.0.1:5000` | No tiene dependencia de WinSW declarada. |
