@@ -1,5 +1,5 @@
 -- Baseline mínimo de autenticación para una base nueva.
--- El resto del esquema operativo se conserva en ScriptCAV.sql.
+-- El esquema operativo completo se inicializa desde cav.sql en la raíz del repositorio.
 
 CREATE TABLE IF NOT EXISTS roles (
     id_rol INT AUTO_INCREMENT PRIMARY KEY,
